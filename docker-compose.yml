@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  postgres-inventory:
+    image: postgres:14-alpine
+    container_name: ms-postgres-inventory
+    environment:
+      POSTGRES_DB: inventory_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - inventory_data:/var/lib/postgresql/data
+
+  postgres-payment:
+    image: postgres:14-alpine
+    container_name: ms-postgres-payment
+    environment:
+      POSTGRES_DB: payment_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - payment_data:/var/lib/postgresql/data
+
+  postgres-order:
+    image: postgres:14-alpine
+    container_name: ms-postgres-order
+    environment:
+      POSTGRES_DB: order_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - order_data:/var/lib/postgresql/data
+
+volumes:
+  inventory_data:
+  payment_data:
+  order_data:
